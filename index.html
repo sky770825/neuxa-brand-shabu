@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>墨川 · SUMIKAWA | 日式涮涮鍋</title>
+    <style>
+        :root {
+            --ink: #0d1117;
+            --asagi: #7eb8a2;
+            --white: #ffffff;
+            --ink-light: #161b22;
+            --asagi-dark: #5a9a84;
+            --asagi-light: #b8dcd0;
+            --text-muted: #8b949e;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Helvetica Neue', 'Noto Sans TC', 'Hiragino Sans', sans-serif;
+            background: var(--ink);
+            color: var(--white);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* ── Nav ── */
+        nav {
+            position: fixed; top: 0; width: 100%; z-index: 1000;
+            background: rgba(13,17,23,0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(126,184,162,0.2);
+            padding: 0 2rem;
+            display: flex; align-items: center; justify-content: space-between;
+            height: 70px;
+        }
+        .nav-logo {
+            font-size: 1.6rem; font-weight: 300; letter-spacing: 8px;
+            color: var(--asagi);
+        }
+        .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+        .nav-links a {
+            color: var(--white); text-decoration: none; font-size: 0.85rem;
+            letter-spacing: 3px; text-transform: uppercase;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover { color: var(--asagi); }
+
+        /* ── Hero ── */
+        .hero {
+            margin-top: 70px; height: 100vh; min-height: 600px;
+            background: linear-gradient(135deg, rgba(13,17,23,0.8) 0%, rgba(13,17,23,0.55) 100%),
+                        url('https://images.unsplash.com/photo-1617196034796-73dfa7b1fd56?w=1920&q=80') center/cover no-repeat;
+            display: flex; align-items: center; justify-content: center;
+            text-align: center; position: relative;
+        }
+        .hero::after {
+            content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+            height: 120px;
+            background: linear-gradient(transparent, var(--ink));
+        }
+        .hero-content { position: relative; z-index: 1; }
+        .hero-content .japanese {
+            font-size: 1rem; letter-spacing: 10px;
+            color: var(--asagi); margin-bottom: 0.5rem;
+            font-weight: 300;
+        }
+        .hero-content h1 {
+            font-size: 5rem; font-weight: 200; letter-spacing: 20px;
+            color: var(--white); margin-bottom: 0.3rem;
+        }
+        .hero-content .subtitle {
+            font-size: 1.1rem; letter-spacing: 8px;
+            color: var(--asagi); margin-bottom: 2rem;
+            font-weight: 300;
+        }
+        .hero-content .divider {
+            width: 80px; height: 1px; background: var(--asagi);
+            margin: 0 auto 2rem;
+        }
+        .hero-content p {
+            font-size: 0.95rem; letter-spacing: 3px;
+            color: var(--text-muted); max-width: 600px; margin: 0 auto;
+        }
+
+        /* ── Sections ── */
+        section { padding: 6rem 2rem; max-width: 1200px; margin: 0 auto; }
+
+        .section-title {
+            text-align: center; margin-bottom: 4rem;
+            font-size: 2rem; letter-spacing: 8px;
+            font-weight: 300; color: var(--asagi);
+            position: relative;
+        }
+        .section-title::after {
+            content: ''; display: block; width: 50px; height: 1px;
+            background: var(--asagi); margin: 1rem auto 0;
+        }
+        .section-title .jp {
+            display: block; font-size: 0.8rem; letter-spacing: 4px;
+            color: var(--text-muted); margin-bottom: 0.5rem;
+        }
+
+        /* ── About ── */
+        #about {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+            align-items: center;
+        }
+        #about .about-image {
+            width: 100%; height: 420px; object-fit: cover;
+            border: 1px solid rgba(126,184,162,0.25);
+        }
+        #about .about-text h3 {
+            color: var(--asagi); font-size: 1.4rem; letter-spacing: 4px;
+            margin-bottom: 1.5rem; font-weight: 300;
+        }
+        #about .about-text p {
+            color: var(--text-muted); font-size: 0.95rem;
+            line-height: 2.2; letter-spacing: 1px;
+        }
+        .about-points { margin-top: 1.5rem; }
+        .about-point {
+            display: flex; align-items: center; gap: 0.8rem;
+            padding: 0.7rem 0; border-bottom: 1px solid rgba(126,184,162,0.1);
+            color: var(--white); font-size: 0.9rem; letter-spacing: 1px;
+        }
+        .about-point::before {
+            content: '◈'; color: var(--asagi); font-size: 0.7rem;
+        }
+
+        /* ── Broth ── */
+        #broth { background: var(--ink-light); }
+        .broth-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;
+        }
+        .broth-card {
+            background: var(--ink); border: 1px solid rgba(126,184,162,0.1);
+            padding: 2.5rem 2rem; text-align: center;
+            transition: border-color 0.4s, transform 0.4s;
+        }
+        .broth-card:hover {
+            border-color: var(--asagi);
+            transform: translateY(-4px);
+        }
+        .broth-card .broth-icon {
+            font-size: 2.8rem; margin-bottom: 1rem;
+        }
+        .broth-card h4 {
+            color: var(--asagi); letter-spacing: 3px;
+            font-weight: 400; margin-bottom: 0.8rem;
+        }
+        .broth-card p {
+            color: var(--text-muted); font-size: 0.85rem;
+            line-height: 1.8;
+        }
+
+        /* ── Meat ── */
+        #meat { background: var(--ink); }
+        .meat-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;
+        }
+        .meat-card {
+            position: relative; overflow: hidden;
+            border: 1px solid rgba(126,184,162,0.12);
+            cursor: pointer; transition: border-color 0.4s;
+        }
+        .meat-card:hover { border-color: var(--asagi); }
+        .meat-card img {
+            width: 100%; height: 300px; object-fit: cover;
+            transition: transform 0.6s;
+        }
+        .meat-card:hover img { transform: scale(1.06); }
+        .meat-card .label {
+            position: absolute; top: 1rem; right: 1rem;
+            background: var(--asagi); color: var(--ink);
+            padding: 0.3rem 1rem; font-size: 0.75rem;
+            letter-spacing: 2px; font-weight: 600;
+        }
+        .meat-card .info {
+            padding: 1.5rem; text-align: center;
+        }
+        .meat-card .info h4 {
+            color: var(--white); letter-spacing: 3px;
+            font-weight: 400; margin-bottom: 0.5rem;
+        }
+        .meat-card .info p {
+            color: var(--text-muted); font-size: 0.85rem;
+        }
+        .meat-card .info .price {
+            color: var(--asagi); font-size: 1.2rem; margin-top: 0.8rem;
+            letter-spacing: 2px;
+        }
+
+        /* ── Experience ── */
+        #experience {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+            align-items: center;
+        }
+        #experience .exp-image {
+            width: 100%; height: 450px; object-fit: cover;
+            border: 1px solid rgba(126,184,162,0.25);
+        }
+        #experience .exp-text h3 {
+            color: var(--asagi); font-size: 1.4rem; letter-spacing: 4px;
+            margin-bottom: 1.5rem; font-weight: 300;
+        }
+        #experience .exp-text p {
+            color: var(--text-muted); font-size: 0.95rem;
+            line-height: 2.2; letter-spacing: 1px;
+        }
+        .exp-steps { margin-top: 2rem; }
+        .exp-step {
+            display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 1.2rem;
+        }
+        .exp-step .step-num {
+            width: 36px; height: 36px; border: 1px solid var(--asagi);
+            display: flex; align-items: center; justify-content: center;
+            color: var(--asagi); font-size: 0.9rem; flex-shrink: 0;
+            font-weight: 300;
+        }
+        .exp-step h4 { color: var(--white); font-weight: 400; letter-spacing: 1px; margin-bottom: 0.2rem; }
+        .exp-step p { color: var(--text-muted); font-size: 0.8rem; }
+
+        /* ── Visit ── */
+        #visit { background: var(--ink-light); }
+        .visit-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;
+            max-width: 900px; margin: 3rem auto 0;
+        }
+        .visit-card {
+            padding: 2rem; border: 1px solid rgba(126,184,162,0.2);
+            text-align: center; transition: border-color 0.3s;
+        }
+        .visit-card:hover { border-color: var(--asagi); }
+        .visit-card .icon { font-size: 2rem; margin-bottom: 1rem; }
+        .visit-card h4 { color: var(--asagi); letter-spacing: 2px; font-weight: 400; margin-bottom: 0.8rem; }
+        .visit-card p { color: var(--text-muted); font-size: 0.85rem; line-height: 1.8; }
+
+        /* ── Footer ── */
+        footer {
+            text-align: center; padding: 3rem 2rem;
+            border-top: 1px solid rgba(126,184,162,0.1);
+            color: var(--text-muted); font-size: 0.8rem;
+            letter-spacing: 3px;
+        }
+        footer .footer-logo {
+            font-size: 1.4rem; color: var(--asagi);
+            margin-bottom: 0.8rem; letter-spacing: 8px;
+            font-weight: 300;
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 3rem; letter-spacing: 10px; }
+            .hero-content .subtitle { font-size: 0.85rem; letter-spacing: 4px; }
+            #about, #experience { grid-template-columns: 1fr; gap: 2rem; }
+            .broth-grid, .meat-grid, .visit-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+            section { padding: 4rem 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-logo">墨川</div>
+        <ul class="nav-links">
+            <li><a href="#about">關於</a></li>
+            <li><a href="#broth">湯底</a></li>
+            <li><a href="#meat">肉品</a></li>
+            <li><a href="#experience">體驗</a></li>
+            <li><a href="#visit">位置</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="japanese">しゃぶしゃぶ</div>
+            <h1>墨川</h1>
+            <div class="subtitle">SUMIKAWA · 日式涮涮鍋</div>
+            <div class="divider"></div>
+            <p>以澄澈湯底為墨，以頂級肉品為筆，在沸騰之間書寫極簡的味覺美學。</p>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+        <img src="https://images.unsplash.com/photo-1569058242253-92a9c755a0ec?w=800&q=80"
+             alt="日式涮涮鍋" class="about-image" loading="lazy">
+        <div class="about-text">
+            <h3>墨川のこだわり</h3>
+            <p>
+                墨川，取意「水墨流淌之川」，象徵清澈純粹的湯頭與流暢的用餐體驗。
+                我們堅守日本關西涮涮鍋傳統，以昆布柴魚為基底，不添加多餘調味，
+                讓每一片肉品都能在清淡湯底中展現最原始的風味。
+            </p>
+            <div class="about-points">
+                <div class="about-point">每日現熬昆布柴魚高湯</div>
+                <div class="about-point">嚴選 A5 等級日本和牛</div>
+                <div class="about-point">台灣在地小農有機蔬菜</div>
+                <div class="about-point">手工研磨胡麻沾醬</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Broth -->
+    <section id="broth">
+        <div class="section-title">
+            <span class="jp">だし</span>
+            湯底藝術
+        </div>
+        <div class="broth-grid">
+            <div class="broth-card">
+                <div class="broth-icon">🫧</div>
+                <h4>昆布清湯</h4>
+                <p>利尻昆布低溫浸泡八小時，釋放天然甘甜，湯色澄澈如墨川。</p>
+            </div>
+            <div class="broth-card">
+                <div class="broth-icon">🔥</div>
+                <h4>柴魚高湯</h4>
+                <p>鹿兒島本枯節現刨，與昆布交織出深邃鮮味，一滴入魂。</p>
+            </div>
+            <div class="broth-card">
+                <div class="broth-icon">🌿</div>
+                <h4>藥膳白湯</h4>
+                <p>當歸、枸杞、紅棗慢火熬煮，溫潤滋補，秋冬限定。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Meat -->
+    <section id="meat">
+        <div class="section-title">
+            <span class="jp">お肉</span>
+            精選肉品
+        </div>
+        <div class="meat-grid">
+            <div class="meat-card">
+                <span class="label">A5 等級</span>
+                <img src="https://images.unsplash.com/photo-1615361200141-f45040f367be?w=600&q=80"
+                     alt="日本和牛" loading="lazy">
+                <div class="info">
+                    <h4>日本和牛沙朗</h4>
+                    <p>鹿兒島黑毛和牛，霜降油花入口即化</p>
+                    <div class="price">NT$ 1,680</div>
+                </div>
+            </div>
+            <div class="meat-card">
+                <span class="label">人氣首選</span>
+                <img src="https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?w=600&q=80"
+                     alt="美國牛小排" loading="lazy">
+                <div class="info">
+                    <h4>美國 Prime 牛小排</h4>
+                    <p>大理石油花均勻，涮煮後肉香濃郁</p>
+                    <div class="price">NT$ 880</div>
+                </div>
+            </div>
+            <div class="meat-card">
+                <span class="label">限量</span>
+                <img src="https://images.unsplash.com/photo-1612874742237-6526221588e3?w=600&q=80"
+                     alt="伊比利豬" loading="lazy">
+                <div class="info">
+                    <h4>西班牙伊比利豬</h4>
+                    <p>橡果飼養 Bellota 等級，甜嫩不膩</p>
+                    <div class="price">NT$ 980</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience">
+        <img src="https://images.unsplash.com/photo-1585238342024-78d387f4a707?w=800&q=80"
+             alt="涮涮鍋體驗" class="exp-image" loading="lazy">
+        <div class="exp-text">
+            <h3>墨川流 · 用餐體驗</h3>
+            <p>
+                遵循日本職人精神，我們為每位饕客準備了最純粹的涮涮鍋體驗。
+                從湯底沸騰的那一刻起，五感便沉浸在一場細膩的味覺旅程中。
+            </p>
+            <div class="exp-steps">
+                <div class="exp-step">
+                    <div class="step-num">壹</div>
+                    <div>
+                        <h4>先品湯</h4>
+                        <p>湯沸後先舀一勺清湯入口，感受昆布柴魚的純粹鮮甜。</p>
+                    </div>
+                </div>
+                <div class="exp-step">
+                    <div class="step-num">貳</div>
+                    <div>
+                        <h4>涮肉三秒</h4>
+                        <p>肉片入湯輕涮 3-5 秒，變色即撈，鎖住最完美熟度。</p>
+                    </div>
+                </div>
+                <div class="exp-step">
+                    <div class="step-num">參</div>
+                    <div>
+                        <h4>沾醬點睛</h4>
+                        <p>搭配手工胡麻醬或橙醋，為肉品增添層次風韻。</p>
+                    </div>
+                </div>
+                <div class="exp-step">
+                    <div class="step-num">肆</div>
+                    <div>
+                        <h4>雜炊收尾</h4>
+                        <p>最後以吸滿精華的高湯煮成雜炊，一滴不剩的滿足。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visit -->
+    <section id="visit">
+        <div class="section-title">
+            <span class="jp">ご来店</span>
+            蒞臨墨川
+        </div>
+        <div class="visit-grid">
+            <div class="visit-card">
+                <div class="icon">📍</div>
+                <h4>地址</h4>
+                <p>台北市中山區<br>南京東路一段 88 號</p>
+            </div>
+            <div class="visit-card">
+                <div class="icon">🕐</div>
+                <h4>營業時間</h4>
+                <p>每日營業<br>11:30 — 14:30 / 17:30 — 22:00</p>
+            </div>
+            <div class="visit-card">
+                <div class="icon">📞</div>
+                <h4>訂位專線</h4>
+                <p>建議提前預約<br>(02) 2521-6666</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">墨川 · SUMIKAWA</div>
+        <p>© 2024 SUMIKAWA Shabu-Shabu. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
